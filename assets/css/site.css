@@ -173,7 +173,7 @@ footer { background: #06070f url(../img/bg/footer.jpg) center top / cover no-rep
 .nav-links a { white-space: nowrap; }
 .brand { white-space: nowrap; }
 /* Narrow windows and phones: the menu folds into the ☰ button */
-@media (max-width: 1040px) {
+@media (max-width: 1150px) {
   .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: #0b0e1c; border-bottom: 1px solid var(--line); }
   .nav-links a { padding: 14px 24px; }
   .nav-links.open { display: flex; }
