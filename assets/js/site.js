@@ -41,5 +41,18 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') box.classList.remove('on'); });
   const menu = document.querySelector('.menu-btn');
-  if (menu) menu.onclick = () => document.querySelector('.nav-links').classList.toggle('open');
+  if (menu) menu.onclick = () => menu.setAttribute('aria-expanded', document.querySelector('.nav-links').classList.toggle('open'));
+  // The app groups open on hover with a mouse, and on a click or Enter with everything else.
+  const groups = [...document.querySelectorAll('.grp')];
+  const open = (g) => groups.forEach((x) => { x.classList.toggle('open', x === g); x.firstElementChild.setAttribute('aria-expanded', x === g); });
+  groups.forEach((g) => {
+    let left = null, byMouse = 0;
+    g.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(left); if (!g.classList.contains('open')) byMouse = Date.now(); open(g); });
+    g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') left = setTimeout(() => g.classList.contains('open') && open(null), 180); });
+    // A click right after the pointer arrived must not close what the pointer just opened.
+    g.firstElementChild.addEventListener('click', () => { if (Date.now() - byMouse > 400) open(g.classList.contains('open') ? null : g); });
+    g.addEventListener('focusout', (e) => { if (e.relatedTarget && !g.contains(e.relatedTarget)) open(null); });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const g = groups.find((x) => x.classList.contains('open')); open(null); if (g?.contains(document.activeElement)) g.firstElementChild.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.grp')) open(null); });
 })();
