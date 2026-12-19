@@ -190,3 +190,5 @@ footer { background: #06070f url(../img/bg/footer.jpg) center top / cover no-rep
   .foot { grid-template-columns: 1fr; }
   section { padding: 64px 0; }
 }
+
+@media(min-width:1021px) and (max-width:1400px){.nav .nav-links{gap:20px}.nav .nav-links a{font-size:14px}}
