@@ -230,3 +230,6 @@ footer { background: #06070f url(../img/bg/footer.jpg) center top / cover no-rep
 .promo button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .promo.on button { display: none; }
 @media (max-width: 600px) { .promo button { width: 64px; height: 64px; } }
+
+.prose a,.reqs a{color:#9db4ff;text-decoration:underline;text-underline-offset:3px}
+.prose a:hover,.reqs a:hover{color:#fff}
