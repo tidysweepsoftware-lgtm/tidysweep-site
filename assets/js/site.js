@@ -1,3 +1,5 @@
+// Old links that end in .html show the short address.
+if (/^http/.test(location.protocol) && /\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
 // The screenshot carousel, the picture viewer and the phone menu.
 (function () {
   const car = document.querySelector('.carousel');
