@@ -56,3 +56,5 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const g = groups.find((x) => x.classList.contains('open')); open(null); if (g?.contains(document.activeElement)) g.firstElementChild.focus(); } });
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.grp')) open(null); });
 })();
+
+document.querySelectorAll('.promo').forEach((p) => { const v = p.querySelector('video'); p.querySelector('button').addEventListener('click', () => { p.classList.add('on'); v.play(); v.focus(); }); v.addEventListener('play', () => p.classList.add('on')); });

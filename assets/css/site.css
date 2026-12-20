@@ -221,3 +221,12 @@ footer { background: #06070f url(../img/bg/footer.jpg) center top / cover no-rep
 .app-group { margin: 56px 0 20px; } .app-group:first-of-type { margin-top: 0; }
 .app-group h3 { margin: 0; font-size: 26px; } .app-group p { margin: 4px 0 0; color: var(--mute); }
 @media (min-width: 900px) { .apps-grid.n2 { grid-template-columns: repeat(2, 1fr); } .apps-grid.n3 { grid-template-columns: repeat(3, 1fr); } .foot { grid-template-columns: 1.9fr 1fr 1.1fr 1fr 1.5fr; } }
+
+/* a video with one big play button, gone once it plays */
+.promo { position: relative; max-width: 1000px; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,0.55); background: #070812; }
+.promo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.promo button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 88px; height: 88px; border: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--grad); box-shadow: 0 12px 44px rgba(79,123,255,0.6); cursor: pointer; transition: transform .15s; }
+.promo button:hover { transform: translate(-50%, -50%) scale(1.07); }
+.promo button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.promo.on button { display: none; }
+@media (max-width: 600px) { .promo button { width: 64px; height: 64px; } }
